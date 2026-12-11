@@ -133,7 +133,7 @@ cv.addEventListener('mousedown', ()=>{ audio(); if(state!=='play') startGame(); 
 // ---------- Physics ----------
 const GRAV = 0.65, JUMP = -13.6;
 const DEMO = new URLSearchParams(location.search).has('demo');
-const SPEED = DEMO ? 3.3 : 4.4;
+const SPEED = DEMO ? 3.1 : 4.4;
 let demoJumpHold = 0, demoCooldown = 0;
 function demoAI(){
   if(state!=='play' || !P || P.dead>0) return;
@@ -145,7 +145,7 @@ function demoAI(){
   if(!P.ground || demoCooldown>0) return;
   const feet = P.y + P.h, aheadX = P.x + P.w + 26;
   const support = L.platforms.some(pf => aheadX >= pf[0] && aheadX <= pf[0]+pf[2] && pf[1] >= feet-16 && pf[1] <= feet+90);
-  const enemyNear = enemies.some(e => e.alive && e.x > P.x && e.x - (P.x+P.w) < 105 && Math.abs((e.y+e.h)-feet) < 60);
+  const enemyNear = enemies.some(e => e.alive && e.x > P.x && e.x - (P.x+P.w) < 150 && Math.abs((e.y+e.h)-feet) < 60);
   const coinPlat = L.platforms.some(pf => pf[1] < feet-55 && pf[1] > feet-155 && pf[0] < P.x+130 && pf[0]+pf[2] > P.x+30);
   if(!support || enemyNear || coinPlat){
     jumpQueued = true; keys.jump = true; demoJumpHold = 22; demoCooldown = 30;
